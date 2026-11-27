@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пищеварение в желудке и кишечнике</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'Georgia', serif;
+    background: #fdf6f0;
+    color: #5a4a42;
+    line-height: 1.7;
+  }
+
+  /* Шапка */
+  header {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: #ad1457;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    color: #8e6b7a;
+    font-size: 1.1rem;
+    font-style: italic;
+  }
+
+  /* Навигация */
+  nav {
+    background: #fff;
+    padding: 1rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 20px rgba(200, 150, 170, 0.15);
+  }
+  nav a {
+    color: #ad1457;
+    text-decoration: none;
+    margin: 0 1rem;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color .3s;
+  }
+  nav a:hover { border-bottom-color: #f8bbd0; }
+
+  /* Секции */
+  section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    color: #ad1457;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    position: relative;
+  }
+  h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #f8bbd0, #fce4ec);
+    margin: 0.8rem auto 0;
+    border-radius: 3px;
+  }
+
+  p { margin-bottom: 1rem; }
+
+  /* Карточки с фото */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(200, 150, 170, 0.15);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 40px rgba(200, 150, 170, 0.3);
+  }
+  .card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #fce4ec;
+  }
+  .card-content { padding: 1.5rem; }
+  .card h3 {
+    color: #ad1457;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+  }
+
+  /* Блок с большим фото */
+  .feature {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+    background: #fff;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 8px 30px rgba(200, 150, 170, 0.15);
+    margin-top: 2rem;
+  }
+  .feature img {
+    flex: 1 1 300px;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 16px;
+  }
+  .feature-text { flex: 1 1 300px; }
+
+  /* Список этапов */
+  .steps {
+    list-style: none;
+    margin-top: 1.5rem;
+  }
+  .steps li {
+    background: #fff;
+    margin-bottom: 1rem;
+    padding: 1.2rem 1.5rem 1.2rem 3.5rem;
+    border-radius: 14px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(200, 150, 170, 0.1);
+  }
+  .steps li::before {
+    content: attr(data-num);
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  /* Подвал */
+  footer {
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    text-align: center;
+    padding: 2rem;
+    color: #8e6b7a;
+    font-size: 0.95rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 600px) {
+    nav a { display: inline-block; margin: 0.4rem 0.6rem; }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <h1>Пищеварение в желудке и кишечнике</h1>
+    <p>Как наш организм превращает пищу в энергию</p>
+  </header>
+
+  <nav>
+    <a href="#stomach">Желудок</a>
+    <a href="#intestine">Кишечник</a>
+    <a href="#steps">Этапы</a>
+    <a href="#facts">Факты</a>
+  </nav>
+
+  <!-- ЖЕЛУДОК -->
+  <section id="stomach">
+    <h2>Желудок</h2>
+    <div class="feature">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Stomach_anatomy_ru.svg/640px-Stomach_anatomy_ru.svg.png"
+        alt="Строение желудка человека">
+      <div class="feature-text">
+        <p>Желудок — это мышечный орган объёмом около 1,5–2 литров, где пища задерживается на 2–4 часа.</p>
+        <p>Внутри желудка выделяется <strong>желудочный сок</strong>, содержащий соляную кислоту и ферменты. Кислота убивает бактерии, а фермент <strong>пепсин</strong> расщепляет белки.</p>
+        <p>Стенки желудка покрыты слизью, которая защищает их от собственной кислоты. Мышцы перемешивают пищу, превращая её в полужидкую массу — <strong>химус</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- КИШЕЧНИК -->
+  <section id="intestine">
+    <h2>Кишечник</h2>
+    <div class="grid">
+
+      <div class="card">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Small_intestine_ru.svg/640px-Small_intestine_ru.svg.png"
+          alt="Тонкий кишечник">
+        <div class="card-content">
+          <h3>Тонкий кишечник</h3>
+          <p>Здесь происходит основное переваривание и всасывание питательных веществ. Длина — около 6 метров. Ворсинки увеличивают площадь всасывания.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Large_intestine_ru.svg/640px-Large_intestine_ru.svg.png"
+          alt="Толстый кишечник">
+        <div class="card-content">
+          <h3>Толстый кишечник</h3>
+          <p>Всасывается вода и минеральные вещества, формируются каловые массы. Здесь живут полезные бактерии — микрофлора.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Duodenum_ru.svg/640px-Duodenum_ru.svg.png"
+          alt="Двенадцатиперстная кишка">
+        <div class="card-content">
+          <h3>Двенадцатиперстная кишка</h3>
+          <p>Начальный отдел тонкого кишечника. Сюда поступают ферменты поджелудочной железы и желчь, расщепляющие жиры.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ЭТАПЫ -->
+  <section id="steps">
+    <h2>Этапы пищеварения</h2>
+    <ul class="steps">
+      <li data-num="1"><strong>Ротовая полость</strong> — пища измельчается и смачивается слюной, содержащей фермент амилазу.</li>
+      <li data-num="2"><strong>Желудок</strong> — пища перемешивается с кислотой, белки расщепляются пепсином.</li>
+      <li data-num="3"><strong>Тонкий кишечник</strong> — окончательное переваривание и всасывание веществ в кровь.</li>
+      <li data-num="4"><strong>Толстый кишечник</strong> — всасывание воды, формирование отходов.</li>
+    </ul>
+  </section>
+
+  <!-- ФАКТЫ -->
+  <section id="facts">
+    <h2>Интересные факты</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-content">
+          <h3>💧 Кислота</h3>
+          <p>Соляная кислота в желудке способна растворить металл, но слизь защищает стенки.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-content">
+          <h3>🧬 Ворсинки</h3>
+          <p>Общая площадь ворсинок тонкого кишечника достигает 200 м² — как теннисный корт.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-content">
+          <h3>🦠 Бактерии</h3>
+          <p>В кишечнике живёт около 100 триллионов бактерий — они помогают пищеварению и иммунитету.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 · Учебный проект по биологии · Пищеварение в желудке и кишечнике
+  </footer>
+
+</body>
+</html>
